@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldLine — Local Domain Filter & Self-Control</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 48px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; }
+    .shield-dot { width: 12px; height: 12px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 14px rgba(34, 197, 94, 0.7); }
+    .lang-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 4px; }
+    .lang-btn { border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 0.875rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+    .lang-btn.active { background: var(--accent-dark); color: #ffffff; }
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 36px 28px; margin-bottom: 28px; }
+    .badge { display: inline-block; font-size: 0.8rem; font-weight: 600; color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.25); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 14px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin-bottom: 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary { display: inline-block; text-decoration: none; background: var(--accent-dark); color: #ffffff; font-weight: 600; padding: 12px 20px; border-radius: 12px; }
+    .btn-secondary { display: inline-block; text-decoration: none; background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); font-weight: 600; padding: 12px 20px; border-radius: 12px; }
+    .section-title { font-size: 1.3rem; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .notice { background: rgba(30, 41, 59, 0.75); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 16px; padding: 18px 20px; color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; }
+    .policy-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 28px 24px; margin-bottom: 32px; }
+    .policy-box h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .policy-meta { color: var(--muted); font-size: 0.86rem; margin-bottom: 20px; }
+    .policy-list { display: flex; flex-direction: column; gap: 14px; color: var(--muted); font-size: 0.95rem; }
+    .policy-list strong { color: var(--text); }
+    footer { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="shield-dot"></span>
+        <span>ShieldLine</span>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-pl" class="lang-btn active" type="button" onclick="setLang('pl')">PL</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <span id="badge" class="badge">Android • Lokalny filtr DNS</span>
+        <h1 id="hero-title">Lokalny filtr domen i wsparcie samokontroli</h1>
+        <p id="hero-subtitle" class="subtitle">
+          Chroń swój czas, spokój i budżet jednym kliknięciem. ShieldLine tworzy na Twoim telefonie z Androidem lokalny filtr sieciowy, który blokuje dostęp do serwisów hazardowych i stron z grami losowymi — bez wysyłania Twojej historii przeglądania na zewnętrzne serwery.
+        </p>
+        <div class="actions">
+          <a id="cta-primary" href="#features" class="btn-primary">Jak to działa</a>
+          <a id="cta-secondary" href="#privacy" class="btn-secondary">Polityka prywatności</a>
+        </div>
+      </section>
+      <h2 id="features-title" class="section-title">Dlaczego ShieldLine?</h2>
+      <section id="features" class="grid">
+        <article class="card">
+          <h3 id="f1-title">100% lokalnej prywatności</h3>
+          <p id="f1-desc">Filtrowanie odbywa się bezpośrednio na urządzeniu za pośrednictwem lokalnego tunelu DNS. Twoje dane nie opuszczają telefonu.</p>
+        </article>
+        <article class="card">
+          <h3 id="f2-title">Automatyczne aktualizacje bazy</h3>
+          <p id="f2-desc">Lista blokowanych domen odświeża się automatycznie w tle, dzięki czemu ochrona nadąża za nowymi adresami.</p>
+        </article>
+        <article class="card">
+          <h3 id="f3-title">Własne reguły jednym kliknięciem</h3>
+          <p id="f3-desc">Możesz w każdej chwili dopisać dowolną domenę do swojej prywatnej listy blokad.</p>
+        </article>
+        <article class="card">
+          <h3 id="f4-title">Prostota i niskie zużycie baterii</h3>
+          <p id="f4-desc">Włączasz ochronę jednym przyciskiem i korzystasz z telefonu płynnie na co dzień.</p>
+        </article>
+      </section>
+      <section class="notice">
+        <strong id="notice-label">Nota informacyjna:</strong>
+        <span id="notice-text">
+          ShieldLine jest technicznym narzędziem wspierającym samokontrolę i ograniczanie dostępu do ryzykownych witryn. Aplikacja nie zastępuje profesjonalnej pomocy terapeutycznej ani blokad bankowych.
+        </span>
+      </section>
+      <section id="privacy" class="policy-box">
+        <h2 id="policy-title">Polityka prywatności</h2>
+        <p id="policy-meta" class="policy-meta">Ostatnia aktualizacja: grudzień 2026 • Aplikacja ShieldLine (Android)</p>
+        <div class="policy-list">
+          <p id="p1">
+            <strong>1. Lokalny filtr sieciowy (VpnService):</strong> ShieldLine wykorzystuje systemowy interfejs VpnService do lokalnego przechwytywania i filtrowania zapytań DNS na urządzeniu. Sprawdzenie, czy domena znajduje się na liście blokowanych adresów, odbywa się lokalnie na telefonie — historia przeglądania użytkownika nie jest wysyłana ani przechowywana na naszych serwerach.
+          </p>
+          <p id="p2">
+            <strong>2. Pobieranie aktualizacji listy domen:</strong> Aplikacja może pobierać po połączeniu HTTPS zaktualizowaną listę domen oraz zapisywać ją lokalnie w pamięci urządzenia. Własne domeny dodane przez użytkownika, liczniki blokad oraz ustawienia opóźnienia wyłączenia pozostają na urządzeniu.
+          </p>
+          <p id="p3">
+            <strong>3. Brak sprzedaży danych i subskrypcje Google Play:</strong> Nie sprzedajemy danych użytkowników podmiotom trzecim. Płatne subskrypcje są obsługiwane przez Google Play Billing i podlegają zasadom Google Play.
+          </p>
+          <p id="p4">
+            <strong>4. Kontakt w sprawach prywatności:</strong> W sprawach związanych z prywatnością oraz aplikacją ShieldLine możesz napisać na adres: <em>shieldline24@gmail.com</em>.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 ShieldLine</span>
+      <a id="footer-privacy-link" href="#privacy">Polityka prywatności</a>
+    </footer>
+  </div>
+  <script>
+    const translations = {
+      pl: {
+        htmlLang: "pl",
+        badge: "Android • Lokalny filtr DNS",
+        heroTitle: "Lokalny filtr domen i wsparcie samokontroli",
+        heroSubtitle: "Chroń swój czas, spokój i budżet jednym kliknięciem. ShieldLine tworzy na Twoim telefonie z Androidem lokalny filtr sieciowy, który blokuje dostęp do serwisów hazardowych i stron z grami losowymi — bez wysyłania Twojej historii przeglądania na zewnętrzne serwery.",
+        ctaPrimary: "Jak to działa",
+        ctaSecondary: "Polityka prywatności",
+        featuresTitle: "Dlaczego ShieldLine?",
+        f1Title: "100% lokalnej prywatności",
+        f1Desc: "Filtrowanie odbywa się bezpośrednio na urządzeniu za pośrednictwem lokalnego tunelu DNS. Twoje dane nie opuszczają telefonu.",
+        f2Title: "Automatyczne aktualizacje bazy",
+        f2Desc: "Lista blokowanych domen odświeża się automatycznie w tle, dzięki czemu ochrona nadąża za nowymi adresami.",
+        f3Title: "Własne reguły jednym kliknięciem",
+        f3Desc: "Możesz w każdej chwili dopisać dowolną domenę do swojej prywatnej listy blokad.",
+        f4Title: "Prostota i niskie zużycie baterii",
+        f4Desc: "Włączasz ochronę jednym przyciskiem i korzystasz z telefonu płynnie na co dzień.",
+        noticeLabel: "Nota informacyjna:",
+        noticeText: "ShieldLine jest technicznym narzędziem wspierającym samokontrolę i ograniczanie dostępu do ryzykownych witryn. Aplikacja nie zastępuje profesjonalnej pomocy terapeutycznej ani blokad bankowych.",
+        policyTitle: "Polityka prywatności",
+        policyMeta: "Ostatnia aktualizacja: grudzień 2026 • Aplikacja ShieldLine (Android)",
+        p1: "<strong>1. Lokalny filtr sieciowy (VpnService):</strong> ShieldLine wykorzystuje systemowy interfejs VpnService do lokalnego przechwytywania i filtrowania zapytań DNS na urządzeniu. Sprawdzenie, czy domena znajduje się na liście blokowanych adresów, odbywa się lokalnie na telefonie — historia przeglądania użytkownika nie jest wysyłana ani przechowywana na naszych serwerach.",
+        p2: "<strong>2. Pobieranie aktualizacji listy domen:</strong> Aplikacja może pobierać po połączeniu HTTPS zaktualizowaną listę domen oraz zapisywać ją lokalnie w pamięci urządzenia. Własne domeny dodane przez użytkownika, liczniki blokad oraz ustawienia opóźnienia wyłączenia pozostają na urządzeniu.",
+        p3: "<strong>3. Brak sprzedaży danych i subskrypcje Google Play:</strong> Nie sprzedajemy danych użytkowników podmiotom trzecim. Płatne subskrypcje są obsługiwane przez Google Play Billing i podlegają zasadom Google Play.",
+        p4: "<strong>4. Kontakt w sprawach prywatności:</strong> W sprawach związanych z prywatnością oraz aplikacją ShieldLine możesz napisać na adres: <em>shieldline24@gmail.com</em>.",
+        footerPrivacyLink: "Polityka prywatności"
+      },
+      en: {
+        htmlLang: "en",
+        badge: "Android • Local DNS Filter",
+        heroTitle: "Local Domain Filter & Self-Control Support",
+        heroSubtitle: "Protect your time, focus, and budget with a single tap. ShieldLine runs a lightweight, local network filter on your Android device that blocks access to gambling websites and online betting platforms — without sending your browsing history to external servers.",
+        ctaPrimary: "How it works",
+        ctaSecondary: "Privacy Policy",
+        featuresTitle: "Why ShieldLine?",
+        f1Title: "100% On-Device Privacy",
+        f1Desc: "Filtering happens locally on your phone via a local DNS tunnel. Your browsing data never leaves your device.",
+        f2Title: "Automatic Blocklist Updates",
+        f2Desc: "The domain database refreshes automatically in the background to keep up with newly emerging addresses.",
+        f3Title: "Custom Rules in Seconds",
+        f3Desc: "Easily add any specific domain to your personal blocklist whenever you need an extra barrier.",
+        f4Title: "Simple & Battery-Friendly",
+        f4Desc: "Activate protection with one tap and use your phone smoothly without heavy background drain.",
+        noticeLabel: "Disclaimer:",
+        noticeText: "ShieldLine is a technical self-control tool designed to help restrict access to high-risk websites. It is not a substitute for professional counseling or financial blocking services.",
+        policyTitle: "Privacy Policy",
+        policyMeta: "Last updated: December 2026 • ShieldLine App (Android)",
+        p1: "<strong>1. Local Network Filter (VpnService):</strong> ShieldLine uses the Android VpnService API to locally intercept and filter DNS queries on the device. Domain blocklist checks happen locally on your phone — your browsing history is not sent to or stored on our servers.",
+        p2: "<strong>2. Domain List Updates:</strong> The app may fetch updated domain lists over HTTPS and store them locally on the device. User-added custom domains, block counters, and disable delay settings remain stored on the device.",
+        p3: "<strong>3. No Data Sale & Google Play Subscriptions:</strong> We do not sell user data to third parties. Paid subscriptions are handled via Google Play Billing and are governed by Google Play terms.",
+        p4: "<strong>4. Privacy Contact:</strong> For privacy inquiries regarding ShieldLine, contact: <em>shieldline24@gmail.com</em>.",
+        footerPrivacyLink: "Privacy Policy"
+      }
+    };
+    function setLang(lang) {
+      const t = translations[lang] || translations.pl;
+      document.documentElement.lang = t.htmlLang;
+      document.getElementById("badge").textContent = t.badge;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("cta-primary").textContent = t.ctaPrimary;
+      document.getElementById("cta-secondary").textContent = t.ctaSecondary;
+      document.getElementById("features-title").textContent = t.featuresTitle;
+      document.getElementById("f1-title").textContent = t.f1Title;
+      document.getElementById("f1-desc").textContent = t.f1Desc;
+      document.getElementById("f2-title").textContent = t.f2Title;
+      document.getElementById("f2-desc").textContent = t.f2Desc;
+      document.getElementById("f3-title").textContent = t.f3Title;
+      document.getElementById("f3-desc").textContent = t.f3Desc;
+      document.getElementById("f4-title").textContent = t.f4Title;
+      document.getElementById("f4-desc").textContent = t.f4Desc;
+      document.getElementById("notice-label").textContent = t.noticeLabel + " ";
+      document.getElementById("notice-text").textContent = t.noticeText;
+      document.getElementById("policy-title").textContent = t.policyTitle;
+      document.getElementById("policy-meta").textContent = t.policyMeta;
+      document.getElementById("p1").innerHTML = t.p1;
+      document.getElementById("p2").innerHTML = t.p2;
+      document.getElementById("p3").innerHTML = t.p3;
+      document.getElementById("p4").innerHTML = t.p4;
+      document.getElementById("footer-privacy-link").textContent = t.footerPrivacyLink;
+      document.getElementById("btn-pl").classList.toggle("active", lang === "pl");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+  </script>
+</body>
+</html>
